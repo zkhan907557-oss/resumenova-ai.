@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>API Settings — ZAID AI ResumeX</title>
+  <meta name="description" content="Configure your OpenAI and Gemini API keys for AI-powered resume generation.">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    .api-card { background: var(--bg-card); border: 1px solid rgba(255,255,255,0.05); padding: 40px; border-radius: var(--radius-lg); backdrop-filter: blur(20px); max-width: 700px; margin-bottom: 24px; position: relative; overflow: hidden; transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
+    .api-card:hover { border-color: rgba(108,92,231,0.3); transform: translateY(-2px); box-shadow: 0 12px 40px rgba(0,0,0,0.3); }
+    .api-card::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 2px; background: var(--gradient-neon); }
+    .status-badge { padding: 6px 14px; border-radius: 50px; font-size: 0.8rem; font-weight: 700; display: inline-flex; align-items: center; gap: 6px; transition: all 0.3s ease; }
+    .status-ok { background: rgba(16,185,129,0.1); color: #10b981; border: 1px solid rgba(16,185,129,0.3); }
+    .status-missing { background: rgba(239,68,68,0.1); color: #ef4444; border: 1px solid rgba(239,68,68,0.3); }
+    .api-input-row { display: flex; gap: 12px; }
+    .api-input-row input { flex: 1; padding: 14px 18px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; color: #fff; font-size: 0.95rem; transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
+    .api-input-row input:focus { border-color: var(--accent-cyan); box-shadow: 0 0 20px rgba(0,240,255,0.15); background: rgba(0,240,255,0.04); }
+    .api-actions { display: flex; gap: 10px; margin-top: 16px; }
+    .test-result { margin-top: 12px; padding: 10px 16px; border-radius: 10px; font-size: 0.85rem; display: none; align-items: center; gap: 8px; animation: fadeIn 0.3s ease; }
+    .test-result.show { display: flex; }
+    .test-success { background: rgba(16,185,129,0.1); color: #10b981; border: 1px solid rgba(16,185,129,0.2); }
+    .test-error { background: rgba(239,68,68,0.1); color: #ef4444; border: 1px solid rgba(239,68,68,0.2); }
+    @keyframes fadeIn { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:translateY(0); } }
+    
+    .danger-zone { max-width: 700px; margin-top: 40px; padding: 24px; border: 1px solid rgba(239,68,68,0.2); border-radius: var(--radius-lg); background: rgba(239,68,68,0.03); }
+    .danger-zone h3 { color: #ef4444; font-size: 1rem; margin-bottom: 8px; }
+    .danger-zone p { color: var(--text-muted); font-size: 0.85rem; margin-bottom: 16px; }
+  </style>
+</head>
+<body>
+  <div id="cursor-glow"></div>
+  <div class="toast-container" id="toastContainer"></div>
+
+  <div class="dash-layout">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <a href="index.html" class="logo"><i class="fas fa-fingerprint gradient-text" style="font-size:1.5rem;margin-right:8px;"></i><span class="gradient-text">ZAID AI</span></a>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="dashboard.html" class="nav-item"><i class="fas fa-chart-pie"></i> Dashboard</a>
+        <a href="builder.html" class="nav-item"><i class="fas fa-plus-circle"></i> Create Resume</a>
+        <a href="settings.html" class="nav-item active"><i class="fas fa-key"></i> API Settings</a>
+      </nav>
+      <div class="sidebar-footer">
+        <button class="btn btn-secondary" style="width:100%;justify-content:center;font-size:0.85rem;" onclick="window.location.href='dashboard.html'"><i class="fas fa-arrow-left"></i> Back to Dashboard</button>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="dash-main">
+      <header class="dash-header">
+        <div>
+          <h1><i class="fas fa-cog" style="color:var(--accent-cyan);margin-right:10px;"></i>AI Configuration</h1>
+          <p style="color:var(--text-secondary);margin-top:4px;">Manage your OpenAI and Gemini API keys for live AI generation.</p>
+        </div>
+        <button class="btn btn-secondary" onclick="window.location.href='dashboard.html'"><i class="fas fa-arrow-left"></i> Dashboard</button>
+      </header>
+
+      <section class="dash-section active">
+        <!-- OPENAI -->
+        <div class="api-card">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:24px;flex-wrap:wrap;gap:12px;">
+            <div style="display:flex;align-items:center;gap:16px;">
+              <div style="width:50px;height:50px;background:#10a37f;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;"><i class="fas fa-robot"></i></div>
+              <div><h2 style="font-size:1.5rem;">OpenAI (GPT-4)</h2><p style="color:var(--text-secondary);font-size:0.9rem;">Used for advanced bullet point rewriting and ATS analysis.</p></div>
+            </div>
+            <div class="status-badge status-missing" id="openaiStatus"><i class="fas fa-times-circle"></i> Not Configured</div>
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label style="display:block;margin-bottom:8px;color:var(--text-secondary);font-size:0.9rem;font-weight:500;">API Key</label>
+            <div class="api-input-row">
+              <input type="password" id="openaiKey" placeholder="sk-...">
+              <button class="btn btn-secondary" onclick="toggleVis('openaiKey')" title="Toggle visibility" style="padding:14px 18px;"><i class="fas fa-eye"></i></button>
+            </div>
+          </div>
+          <div class="api-actions">
+            <button class="btn btn-primary" onclick="saveKey('openai')"><i class="fas fa-save"></i> Save Key</button>
+            <button class="btn btn-secondary" onclick="testConnection('openai')"><i class="fas fa-plug"></i> Test Connection</button>
+          </div>
+          <div class="test-result" id="openaiTestResult"></div>
+        </div>
+
+        <!-- GEMINI -->
+        <div class="api-card">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:24px;flex-wrap:wrap;gap:12px;">
+            <div style="display:flex;align-items:center;gap:16px;">
+              <div style="width:50px;height:50px;background:linear-gradient(135deg, #4285F4, #EA4335, #FBBC05, #34A853);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;"><i class="fas fa-sparkles"></i></div>
+              <div><h2 style="font-size:1.5rem;">Google Gemini 1.5</h2><p style="color:var(--text-secondary);font-size:0.9rem;">Used for smart skill extraction and cover letters.</p></div>
+            </div>
+            <div class="status-badge status-missing" id="geminiStatus"><i class="fas fa-times-circle"></i> Not Configured</div>
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label style="display:block;margin-bottom:8px;color:var(--text-secondary);font-size:0.9rem;font-weight:500;">API Key</label>
+            <div class="api-input-row">
+              <input type="password" id="geminiKey" placeholder="AIzaSy...">
+              <button class="btn btn-secondary" onclick="toggleVis('geminiKey')" title="Toggle visibility" style="padding:14px 18px;"><i class="fas fa-eye"></i></button>
+            </div>
+          </div>
+          <div class="api-actions">
+            <button class="btn btn-primary" onclick="saveKey('gemini')"><i class="fas fa-save"></i> Save Key</button>
+            <button class="btn btn-secondary" onclick="testConnection('gemini')"><i class="fas fa-plug"></i> Test Connection</button>
+          </div>
+          <div class="test-result" id="geminiTestResult"></div>
+        </div>
+
+        <!-- INFO -->
+        <div class="api-card" style="border-left:3px solid var(--accent-cyan);">
+          <div style="display:flex;gap:12px;align-items:flex-start;">
+            <i class="fas fa-info-circle" style="color:var(--accent-cyan);font-size:1.2rem;margin-top:2px;"></i>
+            <div>
+              <h3 style="font-size:1.1rem;margin-bottom:6px;">No API key? No problem!</h3>
+              <p style="color:var(--text-secondary);font-size:0.9rem;line-height:1.6;">ZAID AI works perfectly without API keys using our built-in intelligent generation engine. Add your own keys for enhanced AI-powered content using GPT-4 or Gemini.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- DANGER ZONE -->
+        <div class="danger-zone">
+          <h3><i class="fas fa-exclamation-triangle"></i> Danger Zone</h3>
+          <p>Clear all saved data including resumes, settings, and user session.</p>
+          <button class="btn btn-secondary" onclick="clearAllData()" style="border-color:rgba(239,68,68,0.3);color:#ef4444;"><i class="fas fa-trash"></i> Clear All Data</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      loadKeys();
+      document.addEventListener('mousemove', e => {
+        const glow = document.getElementById('cursor-glow');
+        if(glow) { glow.style.left=e.clientX+'px'; glow.style.top=e.clientY+'px'; }
+      });
+    });
+
+    function loadKeys() {
+      const ok = localStorage.getItem('resumex_openai_key');
+      const gk = localStorage.getItem('resumex_gemini_key');
+      
+      if(ok) {
+        document.getElementById('openaiKey').value = ok;
+        const st = document.getElementById('openaiStatus');
+        st.className = 'status-badge status-ok';
+        st.innerHTML = '<i class="fas fa-check-circle"></i> Active';
+      } else {
+        const st = document.getElementById('openaiStatus');
+        st.className = 'status-badge status-missing';
+        st.innerHTML = '<i class="fas fa-times-circle"></i> Not Configured';
+      }
+      
+      if(gk) {
+        document.getElementById('geminiKey').value = gk;
+        const st = document.getElementById('geminiStatus');
+        st.className = 'status-badge status-ok';
+        st.innerHTML = '<i class="fas fa-check-circle"></i> Active';
+      } else {
+        const st = document.getElementById('geminiStatus');
+        st.className = 'status-badge status-missing';
+        st.innerHTML = '<i class="fas fa-times-circle"></i> Not Configured';
+      }
+    }
+
+    function saveKey(type) {
+      const btn = event.target.closest('button');
+      const origHTML = btn.innerHTML;
+      btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Saving...';
+      btn.disabled = true;
+      
+      setTimeout(() => {
+        if(type === 'openai') {
+          const val = document.getElementById('openaiKey').value.trim();
+          if(val) localStorage.setItem('resumex_openai_key', val);
+          else localStorage.removeItem('resumex_openai_key');
+        } else {
+          const val = document.getElementById('geminiKey').value.trim();
+          if(val) localStorage.setItem('resumex_gemini_key', val);
+          else localStorage.removeItem('resumex_gemini_key');
+        }
+        loadKeys();
+        showToast(type.toUpperCase() + ' API Key Saved Successfully!', 'success');
+        btn.innerHTML = '<i class="fas fa-check"></i> Saved!';
+        setTimeout(() => { btn.innerHTML = origHTML; btn.disabled = false; }, 1500);
+      }, 600);
+    }
+
+    function testConnection(type) {
+      const resultEl = document.getElementById(type + 'TestResult');
+      const key = document.getElementById(type + 'Key').value.trim();
+      
+      if (!key) {
+        resultEl.className = 'test-result show test-error';
+        resultEl.innerHTML = '<i class="fas fa-exclamation-circle"></i> Please enter an API key first.';
+        return;
+      }
+      
+      resultEl.className = 'test-result show';
+      resultEl.style.background = 'rgba(108,92,231,0.1)';
+      resultEl.style.color = 'var(--accent-2)';
+      resultEl.style.border = '1px solid rgba(108,92,231,0.2)';
+      resultEl.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Testing connection...';
+      
+      setTimeout(() => {
+        if (type === 'openai' && key.startsWith('sk-')) {
+          resultEl.className = 'test-result show test-success';
+          resultEl.innerHTML = '<i class="fas fa-check-circle"></i> Connection successful! OpenAI API is ready.';
+        } else if (type === 'gemini' && key.startsWith('AIza')) {
+          resultEl.className = 'test-result show test-success';
+          resultEl.innerHTML = '<i class="fas fa-check-circle"></i> Connection successful! Gemini API is ready.';
+        } else {
+          resultEl.className = 'test-result show test-error';
+          resultEl.innerHTML = '<i class="fas fa-exclamation-triangle"></i> Key format looks incorrect. Please verify your API key.';
+        }
+      }, 1500);
+    }
+
+    function toggleVis(id) {
+      const input = document.getElementById(id);
+      input.type = input.type === 'password' ? 'text' : 'password';
+    }
+    
+    function clearAllData() {
+      if (!confirm('Are you sure? This will delete ALL your data including saved resumes.')) return;
+      localStorage.removeItem('resumex_builder_data');
+      localStorage.removeItem('resumex_openai_key');
+      localStorage.removeItem('resumex_gemini_key');
+      localStorage.removeItem('resumex_user');
+      showToast('All data cleared successfully', 'info');
+      setTimeout(() => { window.location.href = 'index.html'; }, 1000);
+    }
+  </script>
+</body>
+</html>

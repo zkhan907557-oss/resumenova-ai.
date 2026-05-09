@@ -1,0 +1,37 @@
+:root {
+  --bg-primary: #0a0a0f;
+  --bg-secondary: #12121a;
+  --bg-card: rgba(255,255,255,0.03);
+  --bg-glass: rgba(255,255,255,0.06);
+  --text-primary: #f0f0f5;
+  --text-secondary: #8888a0;
+  --text-muted: #55556a;
+  --accent-1: #6c5ce7;
+  --accent-2: #a78bfa;
+  --accent-3: #818cf8;
+  --gradient-1: linear-gradient(135deg, #6c5ce7, #a78bfa, #818cf8);
+  --gradient-2: linear-gradient(135deg, #0ea5e9, #6c5ce7);
+  --gradient-3: linear-gradient(135deg, #f59e0b, #ef4444);
+  --glow-1: 0 0 30px rgba(108,92,231,0.3);
+  --glow-2: 0 0 60px rgba(108,92,231,0.15);
+  --border-color: rgba(255,255,255,0.08);
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --font-main: 'Outfit', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --shadow-card: 0 8px 32px rgba(0,0,0,0.3);
+}
+[data-theme="light"] {
+  --bg-primary: #f8f9fc;
+  --bg-secondary: #ffffff;
+  --bg-card: rgba(0,0,0,0.02);
+  --bg-glass: rgba(255,255,255,0.7);
+  --text-primary: #1a1a2e;
+  --text-secondary: #64648a;
+  --text-muted: #9999b0;
+  --border-color: rgba(0,0,0,0.08);
+  --shadow-card: 0 8px 32px rgba(0,0,0,0.08);
+}

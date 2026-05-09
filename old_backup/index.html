@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ZAID AI ResumeX — The Future of Resumes</title>
+  <meta name="description" content="Build ATS-optimized, AI-powered resumes that guarantee interviews at top companies. Powered by GPT-4 & Gemini.">
+  
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <!-- Lenis CSS for smooth scrolling -->
+  <link rel="stylesheet" href="https://unpkg.com/@studio-freight/lenis@1.0.39/dist/lenis.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  
+  <!-- Custom Cursor & Effects -->
+  <div id="cursor"></div>
+  <div id="cursor-glow"></div>
+  <canvas id="webgl-canvas"></canvas>
+  <div class="bg-gradient-mesh">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <!-- Loading Screen -->
+  <div id="loader">
+    <div class="loader-content">
+      <div class="ai-scan-line"></div>
+      <div class="loader-logo">
+        <i class="fas fa-brain fa-spin-pulse"></i> ZAID AI
+      </div>
+      <div class="loader-text" id="loaderText">Initializing Neural Network...</div>
+      <div class="loader-bar-wrap"><div class="loader-bar" id="loaderBar"></div></div>
+    </div>
+  </div>
+
+  <!-- Navigation -->
+  <nav class="navbar" id="navbar">
+    <div class="logo">
+      <i class="fas fa-fingerprint gradient-text" style="font-size:1.5rem; margin-right:8px; animation: pulse 2s infinite;"></i>
+      <span class="gradient-text">ZAID AI</span> ResumeX
+    </div>
+    <div class="nav-links">
+      <a href="#features" class="magnetic" data-strength="20">Features</a>
+      <a href="#demo" class="magnetic" data-strength="20">How it Works</a>
+      <a href="#templates" class="magnetic" data-strength="20">Templates</a>
+      <a href="#pricing" class="magnetic" data-strength="20">Pricing</a>
+    </div>
+    <div class="nav-actions">
+      <a href="login.html" class="btn btn-secondary magnetic" data-strength="40"><i class="fas fa-user-astronaut"></i> Login</a>
+      <a href="login.html" class="btn btn-primary magnetic" data-strength="60"><i class="fas fa-rocket"></i> Start Free</a>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content" data-scroll data-scroll-speed="2">
+      <div class="hero-badge">
+        <i class="fas fa-bolt" style="color:#f59e0b;"></i> Powered by GPT-4 & Gemini 1.5
+      </div>
+      <h1 class="split-text">Build Your <span class="gradient-text">Billion-Dollar</span><br>Career Profile</h1>
+      <p class="fade-up">Stop using boring 1990s resumes. Use ZAID AI to generate ATS-perfect, cinematic resumes that guarantee interviews at FAANG companies.</p>
+      <div class="hero-buttons fade-up">
+        <a href="login.html" class="btn btn-primary btn-large magnetic" data-strength="50"><i class="fas fa-magic"></i> Generate with AI</a>
+        <a href="#demo" class="btn btn-secondary btn-large magnetic" data-strength="30"><i class="fas fa-play"></i> Watch Preview</a>
+      </div>
+      
+      <!-- AI Typing simulation -->
+      <div class="ai-typing-box fade-up">
+        <i class="fas fa-robot gradient-text"></i>
+        <span id="ai-typewriter">Optimizing your experience for maximum impact...</span>
+      </div>
+    </div>
+    
+    <div class="hero-visual" data-scroll data-scroll-speed="-1">
+      <div class="resume-3d-wrapper" id="resume3D">
+        <div class="resume-glass-card">
+          <div class="holo-scan"></div>
+          <div class="mock-header">
+            <div class="mock-avatar"></div>
+            <div style="flex:1;">
+              <div class="mock-line title"></div>
+              <div class="mock-line subtitle"></div>
+            </div>
+          </div>
+          <div class="mock-section">
+            <div class="mock-line" style="width:100%;height:4px;"></div>
+            <div class="mock-line" style="width:100%;height:4px;"></div>
+            <div class="mock-line" style="width:80%;height:4px;"></div>
+          </div>
+          <div class="mock-section">
+            <div class="mock-line subtitle"></div>
+            <div class="mock-line" style="width:100%;height:8px;margin-bottom:6px;"></div>
+            <div class="mock-line" style="width:90%;height:8px;"></div>
+          </div>
+        </div>
+        
+        <!-- Rich Floating UI Elements -->
+        <div class="floating-widget widget-ats ui-ats">
+          <svg viewBox="0 0 36 36" class="circular-chart">
+            <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+            <path class="circle" stroke-dasharray="98, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+            <text x="18" y="20.35" class="percentage">98</text>
+          </svg>
+          <div class="widget-text">ATS Score<br><span>Top 1%</span></div>
+        </div>
+        
+        <div class="floating-widget widget-ai ui-ai">
+          <i class="fas fa-chart-line gradient-text"></i>
+          <div class="widget-text">Interview Probability<br><span style="color:#10b981;">+340% Boost</span></div>
+        </div>
+
+        <div class="floating-widget widget-skills">
+          <div class="skill-tag">React.js</div>
+          <div class="skill-tag">Python</div>
+          <div class="skill-tag">Machine Learning</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Demo Video Section -->
+  <section class="demo-section" id="demo">
+    <div class="section-header">
+      <h2 class="fade-up">See the <span class="gradient-text">Magic</span></h2>
+      <p class="fade-up">Watch how ZAID AI transforms a blank page into a masterpiece.</p>
+    </div>
+    <div class="video-container fade-up">
+      <div class="video-glass-frame">
+        <div class="video-overlay">
+          <button class="play-btn magnetic" data-strength="30"><i class="fas fa-play"></i></button>
+        </div>
+        <img src="https://images.unsplash.com/photo-1618477388954-7852f32655ec?auto=format&fit=crop&q=80&w=1200" alt="Dashboard Demo" style="width:100%;height:100%;object-fit:cover;border-radius:16px;">
+      </div>
+      <div class="floating-video-stats top-left"><i class="fas fa-clock"></i> Built in 42s</div>
+      <div class="floating-video-stats bottom-right"><i class="fas fa-check-double"></i> ATS Verified</div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="features" id="features">
+    <div class="section-header">
+      <h2 class="fade-up">World-Class <span class="gradient-text">Engineering</span></h2>
+      <p class="fade-up">Features designed for Silicon Valley excellence.</p>
+    </div>
+    
+    <div class="features-grid">
+      <div class="feature-card fade-up">
+        <div class="feature-icon"><i class="fas fa-brain"></i></div>
+        <h3>Neural AI Engine</h3>
+        <p>Our advanced GPT-4 integration doesn't just check grammar—it rewrites your bullet points to sound like a top 1% executive.</p>
+      </div>
+      <div class="feature-card fade-up">
+        <div class="feature-icon"><i class="fas fa-magnifying-glass-chart"></i></div>
+        <h3>ATS Simulator</h3>
+        <p>Real-time applicant tracking system simulation ensures your resume parses perfectly through Workday, Greenhouse, and Lever.</p>
+      </div>
+      <div class="feature-card fade-up">
+        <div class="feature-icon"><i class="fas fa-layer-group"></i></div>
+        <h3>Glassmorphic Builder</h3>
+        <p>Experience the most beautiful UI ever built for a resume platform. Creating your resume is now an absolute joy.</p>
+      </div>
+      <div class="feature-card fade-up">
+        <div class="feature-icon"><i class="fas fa-file-pdf"></i></div>
+        <h3>Export Anywhere</h3>
+        <p>Download pixel-perfect resumes in PDF, PNG, or print directly. Every export is optimized for ATS compatibility.</p>
+      </div>
+      <div class="feature-card fade-up">
+        <div class="feature-icon"><i class="fas fa-envelope-open-text"></i></div>
+        <h3>AI Cover Letters</h3>
+        <p>Generate matching cover letters tailored to any job description with a single click. Perfectly formatted every time.</p>
+      </div>
+      <div class="feature-card fade-up">
+        <div class="feature-icon"><i class="fas fa-palette"></i></div>
+        <h3>20+ Premium Templates</h3>
+        <p>Professionally designed templates for every industry — from tech startups to Fortune 500 executive positions.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Templates -->
+  <section class="templates-showcase" id="templates">
+    <div class="section-header">
+      <h2 class="fade-up">Cinematic <span class="gradient-text">Templates</span></h2>
+      <p class="fade-up">Stop using boring Word documents. Stand out instantly.</p>
+    </div>
+    
+    <div class="templates-carousel" id="templateCarousel">
+      <!-- Templates injected by JS -->
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="testimonials" id="testimonials">
+    <div class="section-header">
+      <h2 class="fade-up">What Our Users <span class="gradient-text">Say</span></h2>
+      <p class="fade-up">Join 50,000+ professionals who transformed their careers.</p>
+    </div>
+    <div class="testimonials-grid" id="testimonialGrid">
+      <!-- Injected by JS -->
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section class="pricing" id="pricing">
+    <div class="section-header">
+      <h2 class="fade-up">Simple <span class="gradient-text">Pricing</span></h2>
+      <p class="fade-up">Start for free, upgrade when you need more power.</p>
+    </div>
+    <div class="pricing-grid" id="pricingGrid">
+      <!-- Injected by JS -->
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-logo"><span class="gradient-text">ZAID AI</span> ResumeX</div>
+      <div class="footer-links">
+        <a href="#features">Features</a>
+        <a href="#templates">Templates</a>
+        <a href="#pricing">Pricing</a>
+        <a href="login.html">Login</a>
+      </div>
+      <div class="footer-copy">&copy; 2025 ZAID AI ResumeX. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <!-- Mobile Bottom Nav -->
+  <div class="mobile-bottom-nav">
+    <a href="#features" class="nav-item"><i class="fas fa-star"></i><span>Features</span></a>
+    <a href="#templates" class="nav-item"><i class="fas fa-palette"></i><span>Templates</span></a>
+    <a href="login.html" class="nav-item active"><i class="fas fa-plus-circle"></i><span>Create</span></a>
+    <a href="dashboard.html" class="nav-item"><i class="fas fa-chart-pie"></i><span>Dashboard</span></a>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://unpkg.com/@studio-freight/lenis@1.0.39/dist/lenis.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  
+  <script src="js/data.js"></script>
+  <script src="js/templates.js"></script>
+  <script src="script.js"></script>
+  <script>
+    // Render pricing cards
+    function renderPricing() {
+      const grid = document.getElementById('pricingGrid');
+      if (!grid || typeof PRICING === 'undefined') return;
+      grid.innerHTML = PRICING.map(plan => `
+        <div class="pricing-card ${plan.popular ? 'popular' : ''} fade-up">
+          <h3>${plan.name}</h3>
+          <p style="color:var(--text-muted);font-size:0.9rem;">${plan.desc}</p>
+          <div class="pricing-price">${plan.price}<span>${plan.period}</span></div>
+          <ul class="pricing-features">
+            ${plan.features.map(f => `<li><i class="fas fa-check"></i> ${f}</li>`).join('')}
+          </ul>
+          <a href="login.html" class="btn ${plan.popular ? 'btn-primary' : 'btn-secondary'}" style="width:100%;justify-content:center;">${plan.cta}</a>
+        </div>
+      `).join('');
+    }
+
+    // Render testimonials
+    function renderTestimonials() {
+      const grid = document.getElementById('testimonialGrid');
+      if (!grid || typeof TESTIMONIALS === 'undefined') return;
+      grid.innerHTML = TESTIMONIALS.slice(0,6).map(t => `
+        <div class="testimonial-card fade-up">
+          <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+          <div class="quote">"${t.text}"</div>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">${t.initials}</div>
+            <div class="testimonial-info">
+              <strong>${t.name}</strong>
+              <span>${t.role}</span>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Init after DOM ready
+    document.addEventListener('DOMContentLoaded', () => {
+      renderPricing();
+      renderTestimonials();
+    });
+  </script>
+
+</body>
+</html>

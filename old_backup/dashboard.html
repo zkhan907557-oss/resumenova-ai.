@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — ZAID AI ResumeX</title>
+  <meta name="description" content="Manage your AI-powered resumes, track ATS scores, and optimize your career profile.">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* Dash specific premium upgrades */
+    .dash-layout { background: var(--bg-deep, #0a0a0f); }
+    .sidebar { background: rgba(10,10,15,0.8); backdrop-filter: blur(30px); border-right: 1px solid rgba(255,255,255,0.05); }
+    .dash-header { border-bottom: 1px solid rgba(255,255,255,0.05); margin-bottom: 40px; padding-bottom: 24px; }
+    .stat-card { background: rgba(255,255,255,0.02); backdrop-filter: blur(10px); position: relative; overflow: hidden; border: 1px solid rgba(255,255,255,0.05); transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
+    .stat-card::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at top right, rgba(138,43,226,0.1), transparent 70%); }
+    .stat-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0,0,0,0.3); border-color: rgba(108,92,231,0.3); }
+    
+    .dash-chart { background: rgba(20,20,30,0.5); border: 1px solid rgba(255,255,255,0.05); border-radius: var(--radius-lg, 20px); padding: 30px; margin-bottom: 30px; position: relative; }
+    .chart-bar-container { display: flex; align-items: flex-end; gap: 10px; height: 150px; margin-top: 30px; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 10px; }
+    .chart-bar { flex: 1; background: linear-gradient(135deg, #00f0ff, #8a2be2, #ff007f); border-radius: 4px 4px 0 0; min-width: 20px; transition: height 1.5s cubic-bezier(0.16, 1, 0.3, 1); box-shadow: 0 0 10px rgba(138,43,226,0.3); will-change: height; }
+    
+    .ai-reco-card { background: linear-gradient(135deg, rgba(138,43,226,0.1), rgba(0,240,255,0.05)); border: 1px solid rgba(138,43,226,0.3); border-radius: var(--radius-lg, 20px); padding: 24px; position: relative; overflow: hidden; transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
+    .ai-reco-card:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(138,43,226,0.2); }
+    .ai-reco-card i { color: var(--accent-cyan, #00f0ff); font-size: 1.5rem; margin-bottom: 16px; }
+    .ai-reco-card h3 { font-size: 1.2rem; margin-bottom: 8px; }
+    .ai-reco-card p { font-size: 0.9rem; color: var(--text-secondary); line-height: 1.5; }
+    
+    .floating-badge { position: absolute; top: -10px; right: -10px; background: #ef4444; color: #fff; width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.7rem; font-weight: 800; box-shadow: 0 0 10px #ef4444; animation: pulse-badge 2s infinite; }
+    @keyframes pulse-badge { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+
+    .btn-icon { width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1); cursor: pointer; color: var(--text-secondary); transition: all 0.3s ease; position: relative; }
+    .btn-icon:hover { background: rgba(255,255,255,0.08); color: #fff; transform: translateY(-2px); }
+  </style>
+</head>
+<body>
+  <div id="cursor-glow"></div>
+  <div class="toast-container" id="toastContainer"></div>
+
+  <div class="dash-layout">
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <a href="index.html" class="logo"><i class="fas fa-fingerprint gradient-text" style="font-size:1.5rem;margin-right:8px;"></i><span class="gradient-text">ZAID AI</span></a>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="#" class="nav-item active" data-section="overview"><i class="fas fa-grid-2"></i> Overview</a>
+        <a href="builder.html" class="nav-item"><i class="fas fa-plus-circle"></i> Create Resume</a>
+        <a href="#" class="nav-item" data-section="resumes"><i class="fas fa-file-alt"></i> My Resumes</a>
+        <a href="settings.html" class="nav-item"><i class="fas fa-key"></i> API Settings</a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="plan-badge" id="planBadge">Free Plan</div>
+        <button class="btn btn-primary" style="width:100%;justify-content:center;font-size:0.85rem;" onclick="showUpgrade()"><i class="fas fa-crown"></i> Upgrade to Pro</button>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="dash-main">
+      <header class="dash-header">
+        <div>
+          <h1 id="welcomeText" style="font-size:2rem;margin-bottom:8px;">Welcome back!</h1>
+          <p style="color:var(--text-secondary);font-size:1rem;">Your AI career co-pilot is ready.</p>
+        </div>
+        <div style="display:flex;gap:16px;align-items:center;">
+          <a href="builder.html" class="btn btn-primary"><i class="fas fa-magic"></i> New Resume</a>
+          <button class="btn-icon" style="position:relative;" onclick="location.href='settings.html'">
+            <i class="fas fa-cog"></i>
+          </button>
+          <button class="btn-icon" onclick="logout()" title="Logout"><i class="fas fa-sign-out-alt"></i></button>
+        </div>
+      </header>
+
+      <!-- OVERVIEW -->
+      <section class="dash-section active" id="section-overview">
+        <div class="stats-grid">
+          <div class="stat-card"><div class="stat-icon" style="background:rgba(108,92,231,0.1);color:#c084fc;"><i class="fas fa-file-alt"></i></div><div style="z-index:1;"><div class="stat-value" id="statResumes">0</div><div class="stat-label">Resumes Created</div></div></div>
+          <div class="stat-card"><div class="stat-icon" style="background:rgba(0,240,255,0.1);color:#00f0ff;"><i class="fas fa-magnifying-glass-chart"></i></div><div style="z-index:1;"><div class="stat-value" id="statATS">—</div><div class="stat-label">Avg ATS Score</div></div></div>
+          <div class="stat-card"><div class="stat-icon" style="background:rgba(236,72,153,0.1);color:#ec4899;"><i class="fas fa-wand-magic-sparkles"></i></div><div style="z-index:1;"><div class="stat-value" id="statAI">0</div><div class="stat-label">AI Generations</div></div></div>
+          <div class="stat-card"><div class="stat-icon" style="background:rgba(16,185,129,0.1);color:#10b981;"><i class="fas fa-briefcase"></i></div><div style="z-index:1;"><div class="stat-value">5</div><div class="stat-label">Job Matches</div></div></div>
+        </div>
+
+        <div class="dash-grid">
+          <div class="dash-chart">
+            <h3><i class="fas fa-chart-line gradient-text"></i> Profile Views (Mock)</h3>
+            <div class="chart-bar-container">
+              <div class="chart-bar" data-height="20%"></div>
+              <div class="chart-bar" data-height="40%"></div>
+              <div class="chart-bar" data-height="30%"></div>
+              <div class="chart-bar" data-height="70%"></div>
+              <div class="chart-bar" data-height="50%"></div>
+              <div class="chart-bar" data-height="90%"></div>
+              <div class="chart-bar" data-height="100%"></div>
+            </div>
+            <div style="display:flex;justify-content:space-between;color:var(--text-muted);font-size:0.8rem;margin-top:8px;">
+              <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+            </div>
+          </div>
+          
+          <div style="display:flex;flex-direction:column;gap:20px;">
+            <div class="ai-reco-card">
+              <i class="fas fa-robot"></i>
+              <h3>ZAID AI Insight</h3>
+              <p>Your resume matches 98% with <strong>Senior Frontend Developer</strong> roles. However, adding <strong>React Three Fiber</strong> to your skills will increase your interview rate by 15%.</p>
+              <button class="btn btn-secondary" style="margin-top:16px;padding:8px 16px;font-size:0.85rem;" onclick="location.href='builder.html'"><i class="fas fa-arrow-right"></i> Update Skills</button>
+            </div>
+            <div class="dash-card">
+              <h3><i class="fas fa-clock" style="color:#a78bfa;"></i> Recent Activity</h3>
+              <div id="recentActivity"><div class="empty-state" style="padding:20px;"><i class="fas fa-clock"></i><p>No recent activity yet.</p></div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- RESUMES -->
+      <section class="dash-section" id="section-resumes">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;">
+          <h2 style="font-size:2rem;">My Resumes</h2>
+          <a href="builder.html" class="btn btn-primary"><i class="fas fa-plus"></i> Create New</a>
+        </div>
+        <div id="resumesList"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/templates.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script>
+    // Cursor glow
+    document.addEventListener('mousemove', e => {
+      const glow = document.getElementById('cursor-glow');
+      if(glow) { glow.style.left=e.clientX+'px'; glow.style.top=e.clientY+'px'; }
+    });
+    // Animate bars on load
+    setTimeout(() => {
+      document.querySelectorAll('.chart-bar').forEach(bar => {
+        const h = bar.dataset.height || '50%';
+        bar.style.height = '0%';
+        setTimeout(() => { bar.style.height = h; }, 100);
+      });
+    }, 500);
+  </script>
+</body>
+</html>

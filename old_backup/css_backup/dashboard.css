@@ -1,0 +1,106 @@
+/* ===== DASHBOARD LAYOUT ===== */
+.dash-layout { display:grid; grid-template-columns:260px 1fr; min-height:100vh; }
+
+/* SIDEBAR */
+.sidebar {
+  background:var(--bg-secondary); border-right:1px solid var(--border-color);
+  display:flex; flex-direction:column; position:fixed; left:0; top:0;
+  bottom:0; width:260px; z-index:100;
+}
+.sidebar-header { padding:20px 24px; border-bottom:1px solid var(--border-color); }
+.sidebar-nav { flex:1; padding:12px; display:flex; flex-direction:column; gap:2px; overflow-y:auto; }
+.nav-item {
+  display:flex; align-items:center; gap:12px; padding:10px 16px;
+  border-radius:var(--radius-md); font-size:0.9rem; font-weight:500;
+  color:var(--text-secondary); transition:var(--transition); cursor:pointer;
+  text-decoration:none;
+}
+.nav-item:hover { background:var(--bg-glass); color:var(--text-primary); }
+.nav-item.active { background:rgba(108,92,231,0.1); color:var(--accent-2); }
+.nav-item i { width:20px; text-align:center; }
+.sidebar-footer { padding:16px; border-top:1px solid var(--border-color); }
+.plan-badge {
+  text-align:center; padding:6px 12px; border-radius:50px; font-size:0.8rem;
+  font-weight:600; margin-bottom:12px; background:rgba(108,92,231,0.1);
+  color:var(--accent-2); border:1px solid rgba(108,92,231,0.2);
+}
+
+/* MAIN */
+.dash-main { padding:24px 32px; margin-left:260px; }
+.dash-header {
+  display:flex; justify-content:space-between; align-items:center;
+  margin-bottom:32px; padding-bottom:20px; border-bottom:1px solid var(--border-color);
+}
+.dash-header h1 { font-size:1.6rem; }
+
+/* SECTIONS */
+.dash-section { display:none; animation:fadeIn 0.3s ease; }
+.dash-section.active { display:block; }
+
+/* STATS */
+.stats-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:16px; margin-bottom:24px; }
+.stat-card {
+  display:flex; align-items:center; gap:16px; padding:20px;
+  background:var(--bg-card); border:1px solid var(--border-color);
+  border-radius:var(--radius-lg); transition:var(--transition);
+}
+.stat-card:hover { border-color:rgba(108,92,231,0.3); transform:translateY(-2px); }
+.stat-icon { width:48px; height:48px; border-radius:var(--radius-md); display:flex; align-items:center; justify-content:center; font-size:1.2rem; }
+.stat-value { font-size:1.8rem; font-weight:800; font-family:var(--font-main); }
+.stat-label { font-size:0.8rem; color:var(--text-muted); }
+
+/* CARDS */
+.dash-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+.dash-card {
+  background:var(--bg-card); border:1px solid var(--border-color);
+  border-radius:var(--radius-lg); padding:24px;
+}
+.dash-card h3 { font-size:1rem; margin-bottom:16px; display:flex; align-items:center; gap:8px; }
+
+/* EMPTY STATE */
+.empty-state { text-align:center; padding:48px 24px; color:var(--text-muted); }
+.empty-state i { display:block; margin-bottom:8px; }
+.empty-state h3 { color:var(--text-primary); margin-bottom:8px; }
+
+/* RECOMMENDATIONS */
+.recommendation-list { display:flex; flex-direction:column; gap:12px; }
+.recommendation {
+  display:flex; gap:12px; padding:12px; border-radius:var(--radius-md);
+  background:var(--bg-glass); border:1px solid var(--border-color); align-items:flex-start;
+}
+.recommendation i { margin-top:3px; }
+.recommendation strong { font-size:0.9rem; display:block; margin-bottom:2px; }
+.recommendation p { font-size:0.8rem; color:var(--text-muted); margin:0; }
+
+/* RESUME CARDS */
+.resume-list-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:16px; }
+.resume-list-card {
+  background:var(--bg-card); border:1px solid var(--border-color);
+  border-radius:var(--radius-lg); overflow:hidden; transition:var(--transition);
+}
+.resume-list-card:hover { border-color:rgba(108,92,231,0.3); transform:translateY(-3px); }
+.resume-list-preview { height:200px; overflow:hidden; background:white; }
+.resume-list-preview > div { transform:scale(0.35); transform-origin:top left; width:286%; }
+.resume-list-info { padding:16px; display:flex; justify-content:space-between; align-items:center; }
+.resume-list-info h4 { font-size:0.95rem; }
+.resume-list-info span { font-size:0.8rem; color:var(--text-muted); }
+
+/* JOB CARDS */
+.job-card {
+  display:flex; justify-content:space-between; align-items:center; padding:16px;
+  background:var(--bg-card); border:1px solid var(--border-color);
+  border-radius:var(--radius-md); margin-bottom:10px; transition:var(--transition);
+}
+.job-card:hover { border-color:rgba(108,92,231,0.3); }
+.job-match { padding:4px 12px; border-radius:50px; font-size:0.8rem; font-weight:600; }
+.match-high { background:rgba(16,185,129,0.1); color:#10b981; }
+.match-mid { background:rgba(245,158,11,0.1); color:#f59e0b; }
+
+/* RESPONSIVE */
+@media(max-width:768px) {
+  .dash-layout { grid-template-columns:1fr; }
+  .sidebar { display:none; }
+  .dash-main { margin-left:0; padding:16px; }
+  .dash-grid { grid-template-columns:1fr; }
+  .stats-grid { grid-template-columns:1fr 1fr; }
+}
